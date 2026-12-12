@@ -15,7 +15,7 @@ import (
 
 func probeForTest(t *testing.T, advertiseExtension bool) *probeOutcome {
 	t.Helper()
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	server, err := newExtensionServer()
 	if err != nil {
@@ -92,7 +92,7 @@ func TestExampleDoesNotRegisterOfficialTaskMethods(t *testing.T) {
 }
 
 func TestServerReturnsMethodNotFoundForOfficialTaskMethods(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	server, err := newExtensionServer()
 	if err != nil {
@@ -124,8 +124,8 @@ func TestServerReturnsMethodNotFoundForOfficialTaskMethods(t *testing.T) {
 		_, err := mcp.CallCustomMethod[*extensionProbeParams, *extensionProbeResult](
 			ctx, clientSession, method, &extensionProbeParams{},
 		)
-		var wireError *jsonrpc.Error
-		if !errors.As(err, &wireError) || wireError.Code != jsonrpc.CodeMethodNotFound {
+		wireError, ok := errors.AsType[*jsonrpc.Error](err)
+		if !ok || wireError.Code != jsonrpc.CodeMethodNotFound {
 			t.Errorf(
 				"%s error = %v, want MethodNotFound (%d)",
 				method,
@@ -137,7 +137,7 @@ func TestServerReturnsMethodNotFoundForOfficialTaskMethods(t *testing.T) {
 }
 
 func TestRunShowsNegotiationAndFallback(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	var lines []string
 	if err := run(ctx, func(format string, args ...any) {

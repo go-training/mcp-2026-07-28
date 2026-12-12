@@ -13,7 +13,7 @@ func TestMCPGODEBUGHelper(t *testing.T) {
 	if os.Getenv("MCPGODEBUG_HELPER") != "1" {
 		return
 	}
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	observation, err := inspectScenario(ctx, os.Getenv(scenarioEnv))
 	if err != nil {
