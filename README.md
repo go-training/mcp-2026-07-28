@@ -20,7 +20,7 @@ go test ./...
 
 ## 環境需求
 
-- Go 1.26.10 或更新版本；CI 使用 `go.mod` 指定的 Go 版本。
+- Go 1.26.12 或更新版本；CI 使用 `go.mod` 指定的 Go 版本。
 - 範例執行期間不需要外部 MCP server、API key、資料庫或網路服務；HTTP 範例只使用 `httptest` 的 loopback server。首次執行 `go mod download` 仍需要網路下載 Go modules。
 - 所有範例固定使用 `github.com/modelcontextprotocol/go-sdk v1.7.0`，不依賴 `main` branch 或 pre-release。
 
