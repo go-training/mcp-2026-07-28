@@ -12,7 +12,7 @@ import (
 )
 
 func TestRunShowsSessionlessHTTP(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	var lines []string
 	report, err := runScenario(ctx, func(format string, args ...any) {
@@ -46,7 +46,7 @@ func TestRunShowsSessionlessHTTP(t *testing.T) {
 }
 
 func TestUnsupportedProtocolVersionReturnsStructuredError(t *testing.T) {
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
 	defer cancel()
 	report, err := runScenario(ctx, func(string, ...any) {})
 	if err != nil {
